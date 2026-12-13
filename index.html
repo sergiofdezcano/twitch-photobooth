@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hazme una foto · overlay</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="stage">
+  <div id="flash"></div>
+
+  <div id="booth" class="hidden">
+    <div id="intro">
+      <img id="avatar" alt="">
+      <div class="who">
+        <span id="userName"></span>
+        <span class="sub">quiere una foto</span>
+      </div>
+    </div>
+
+    <div id="polaroid">
+      <div id="frame">
+        <canvas id="live"></canvas>
+        <img id="photo" alt="">
+        <div id="hud">
+          <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+          <div class="grid"></div>
+          <div class="rec"><b></b>REC</div>
+        </div>
+        <div id="count">
+          <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54"/></svg>
+          <span id="num"></span>
+        </div>
+        <div id="smile"></div>
+      </div>
+      <div id="caption">
+        <span id="capName"></span>
+        <span id="capDate"></span>
+      </div>
+    </div>
+
+    <div id="chip"></div>
+  </div>
+
+  <div id="debug" class="hidden">
+    <div class="dots"><span id="dotObs">OBS</span><span id="dotSb">Streamer.bot</span><span id="dotDc">Discord</span></div>
+    <pre id="log"></pre>
+  </div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
