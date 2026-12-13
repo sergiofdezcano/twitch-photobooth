@@ -9,15 +9,17 @@ Recompensa de Twitch **“Hazme una foto”** hecha con **una sola browser sourc
 
 No guarda archivos en disco. La foto final es un JPEG generado en memoria.
 
-## URL para la browser source
+## Instalación en OBS
 
-```
-https://sergiofdezcano.github.io/twitch-photobooth/?obsPort=4460&source=CameraStack&crop=630,0,630,0&channel=serg4cano#obsPass=XXX&sbPass=XXX&webhook=https%3A%2F%2Fdiscord.com%2Fapi%2Fwebhooks%2F...
-```
+OBS 32/33 usa Chromium 142+, que **bloquea que una web pública (https://…github.io) conecte con `ws://127.0.0.1`** (*Local Network Access*). Por eso OBS no apunta directamente a GitHub Pages: carga un **cargador local** de 30 líneas que descarga el código desde GitHub y lo ejecuta con origen local. Así las actualizaciones siguen llegando con un `git push` y no hace falta tocar nada en el PC.
 
-**Los secretos van siempre detrás del `#`.** El fragmento no se envía a ningún servidor: solo existe dentro de OBS. El repositorio no contiene ninguna credencial.
+1. Copia `loader/foto.html` a una carpeta del PC.
+2. Copia `loader/config.example.js` en esa misma carpeta como **`config.js`** y rellena los puertos, las contraseñas y el webhook. **Ese archivo no se sube nunca a GitHub.**
+3. En OBS, añade una browser source con la URL `file:///C:/ruta/foto.html`, de **1920×1080**. Desmarca **“Apagar la fuente cuando no esté visible”** y colócala en una escena que esté siempre presente (p. ej. `Global`).
 
-Browser source: **1920×1080**, desmarcar **“Apagar la fuente cuando no esté visible”** y colocarla en una escena que esté siempre presente (p. ej. `Global`).
+Para probar, usa `file:///C:/ruta/foto.html?test=1&dry=1&debug=1`.
+
+Cualquier parámetro se puede poner en `config.js`, en la query o en el `#` (prioridad: `#` > query > `config.js`).
 
 ### Parámetros
 

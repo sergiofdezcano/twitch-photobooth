@@ -13,7 +13,8 @@
 const P = (() => {
   const q = new URLSearchParams(location.search);
   const h = new URLSearchParams(location.hash.slice(1));
-  const get = (k, d) => h.get(k) ?? q.get(k) ?? d;
+  const cfg = window.FOTO_CONFIG || {};   // config.js local (cargador de OBS)
+  const get = (k, d) => h.get(k) ?? q.get(k) ?? (cfg[k] != null ? String(cfg[k]) : d);
   const num = (k, d) => { const v = Number(get(k, d)); return Number.isFinite(v) ? v : d; };
   return {
     obsHost: get('obsHost', '127.0.0.1'),

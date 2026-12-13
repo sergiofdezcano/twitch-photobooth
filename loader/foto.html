@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Cargador local para OBS.
+  El código vive en GitHub Pages; este archivo solo lo trae y lo ejecuta con
+  origen local, porque Chromium 142+ (OBS 32/33) bloquea que una web pública
+  conecte con ws://127.0.0.1 (Local Network Access).
+  Las claves van en config.js, junto a este archivo (no se sube a GitHub).
+-->
+<html lang="es"><head><meta charset="utf-8"><title>Hazme una foto</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+<script src="config.js"></script>
+</head><body>
+<script>
+(async () => {
+  const REMOTE = (window.FOTO_CONFIG && window.FOTO_CONFIG.remote) || 'https://sergiofdezcano.github.io/twitch-photobooth/';
+  const html = await (await fetch(REMOTE + 'index.html?ts=' + Date.now(), { cache: 'no-store' })).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const abs = u => new URL(u, REMOTE).href + (u.includes('?') ? '&' : '?') + 'ts=' + Date.now();
+  for (const l of doc.head.querySelectorAll('link[rel="stylesheet"]')) {
+    const n = document.createElement('link'); n.rel = 'stylesheet';
+    n.href = /^https?:/.test(l.getAttribute('href')) ? l.href : abs(l.getAttribute('href'));
+    document.head.append(n);
+  }
+  const scripts = [...doc.body.querySelectorAll('script')].map(s => s.getAttribute('src'));
+  doc.body.querySelectorAll('script').forEach(s => s.remove());
+  document.body.innerHTML = doc.body.innerHTML;
+  for (const src of scripts) {
+    await new Promise(res => { const s = document.createElement('script'); s.src = abs(src); s.onload = s.onerror = res; document.body.append(s); });
+  }
+})().catch(e => { document.body.textContent = ''; console.error('[foto] No se pudo cargar desde GitHub:', e); setTimeout(() => location.reload(), 15000); });
+</script>
+</body></html>
